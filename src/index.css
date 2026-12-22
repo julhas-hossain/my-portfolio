@@ -1,4 +1,364 @@
-/* src/index.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  /* Light tokens (default) */
+  --bg-canvas-light: #fafafa;
+  --bg-subtle-light: #f4f4f6;
+  --bg-surface-light: #ffffff;
+  --bg-raised-light: #ededf0;
+  --bg-nav-light: rgba(250, 250, 250, 0.84);
+
+  --text-primary-light: #111214;
+  --text-secondary-light: #474a52;
+  --text-muted-light: #636773;
+
+  --border-subtle-light: rgba(17, 18, 20, 0.09);
+  --border-strong-light: rgba(17, 18, 20, 0.18);
+
+  --accent-light: #0058b8;
+  --accent-hover-light: #004796;
+  --accent-tint-light: rgba(0, 88, 184, 0.08);
+  --accent-fg-light: #ffffff;
+
+  --copper-light: #944e1e;
+  --copper-tint-light: rgba(148, 78, 30, 0.09);
+
+  --btn-primary-bg-light: #111214;
+  --btn-primary-bg-hover-light: #27292e;
+  --btn-primary-fg-light: #fafafa;
+
+  --shadow-card-light: 0 1px 2px rgba(17, 18, 20, 0.04), 0 4px 16px rgba(17, 18, 20, 0.03);
+  --shadow-float-light: 0 12px 32px rgba(17, 18, 20, 0.09), 0 2px 6px rgba(17, 18, 20, 0.04);
+
+  /* Dark tokens (optional secondary theme) */
+  --bg-canvas-dark: #0d0e10;
+  --bg-subtle-dark: #131518;
+  --bg-surface-dark: #181a1f;
+  --bg-raised-dark: #22252c;
+  --bg-nav-dark: rgba(13, 14, 16, 0.84);
+
+  --text-primary-dark: #f2f3f5;
+  --text-secondary-dark: #a6abb6;
+  --text-muted-dark: #888e9c;
+
+  --border-subtle-dark: rgba(242, 243, 245, 0.09);
+  --border-strong-dark: rgba(242, 243, 245, 0.19);
+
+  --accent-dark: #60aaff;
+  --accent-hover-dark: #82bdff;
+  --accent-tint-dark: rgba(96, 170, 255, 0.12);
+  --accent-fg-dark: #091322;
+
+  --copper-dark: #d9935e;
+  --copper-tint-dark: rgba(217, 147, 94, 0.13);
+
+  --btn-primary-bg-dark: #f2f3f5;
+  --btn-primary-bg-hover-dark: #ffffff;
+  --btn-primary-fg-dark: #111214;
+
+  --shadow-card-dark: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --shadow-float-dark: 0 16px 40px rgba(0, 0, 0, 0.45);
+
+  /* Fallback active tokens (light default) */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-raised: var(--bg-raised-light);
+  --bg-nav: var(--bg-nav-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --accent: var(--accent-light);
+  --accent-hover: var(--accent-hover-light);
+  --accent-tint: var(--accent-tint-light);
+  --accent-fg: var(--accent-fg-light);
+  --copper: var(--copper-light);
+  --copper-tint: var(--copper-tint-light);
+  --btn-primary-bg: var(--btn-primary-bg-light);
+  --btn-primary-bg-hover: var(--btn-primary-bg-hover-light);
+  --btn-primary-fg: var(--btn-primary-fg-light);
+  --shadow-card: var(--shadow-card-light);
+  --shadow-float: var(--shadow-float-light);
+
+  /* Default to light scheme per requirement; override syncs with <meta name="color-scheme"> */
+  color-scheme: light;
+  accent-color: var(--accent);
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='dark'],
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+  --bg-canvas: var(--bg-canvas-dark);
+  --bg-subtle: var(--bg-subtle-dark);
+  --bg-surface: var(--bg-surface-dark);
+  --bg-raised: var(--bg-raised-dark);
+  --bg-nav: var(--bg-nav-dark);
+  --text-primary: var(--text-primary-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --text-muted: var(--text-muted-dark);
+  --border-subtle: var(--border-subtle-dark);
+  --border-strong: var(--border-strong-dark);
+  --accent: var(--accent-dark);
+  --accent-hover: var(--accent-hover-dark);
+  --accent-tint: var(--accent-tint-dark);
+  --accent-fg: var(--accent-fg-dark);
+  --copper: var(--copper-dark);
+  --copper-tint: var(--copper-tint-dark);
+  --btn-primary-bg: var(--btn-primary-bg-dark);
+  --btn-primary-bg-hover: var(--btn-primary-bg-hover-dark);
+  --btn-primary-fg: var(--btn-primary-fg-dark);
+  --shadow-card: var(--shadow-card-dark);
+  --shadow-float: var(--shadow-float-dark);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-raised: light-dark(var(--bg-raised-light), var(--bg-raised-dark));
+    --bg-nav: light-dark(var(--bg-nav-light), var(--bg-nav-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --accent-tint: light-dark(var(--accent-tint-light), var(--accent-tint-dark));
+    --accent-fg: light-dark(var(--accent-fg-light), var(--accent-fg-dark));
+    --copper: light-dark(var(--copper-light), var(--copper-dark));
+    --copper-tint: light-dark(var(--copper-tint-light), var(--copper-tint-dark));
+    --btn-primary-bg: light-dark(var(--btn-primary-bg-light), var(--btn-primary-bg-dark));
+    --btn-primary-bg-hover: light-dark(var(--btn-primary-bg-hover-light), var(--btn-primary-bg-hover-dark));
+    --btn-primary-fg: light-dark(var(--btn-primary-fg-light), var(--btn-primary-fg-dark));
+    --scrollbar-track: light-dark(#f0f0f2, #141619);
+    --scrollbar-thumb: light-dark(#9a9ea8, #5c6270);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent-tint);
+    color: var(--accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Offset anchor jumps below sticky header */
+  section[id] {
+    scroll-margin-top: 5.25rem;
+  }
+}
+
+/* Primary & Secondary interactive buttons */
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  transition: background-color 160ms var(--ease-apple), transform 140ms var(--ease-apple);
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-primary-bg-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  transition: background-color 160ms var(--ease-apple), border-color 160ms var(--ease-apple), transform 140ms var(--ease-apple);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-raised);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Subtle engineering drafting grid for hero hardware stage */
+.schematic-grid {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Scroll reveal (defaults to visible for SSR, crawlers, and reduced-motion) */
+.reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-item[data-reveal='hidden'] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .reveal-item[data-reveal='visible'] {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 480ms var(--ease-apple),
+      transform 480ms var(--ease-apple);
+  }
+
+  /* Subtle hero load choreography */
+  .hero-enter {
+    animation: heroFadeUp 560ms var(--ease-apple) both;
+  }
+
+  .hero-enter-delay-1 {
+    animation-delay: 60ms;
+  }
+
+  .hero-enter-delay-2 {
+    animation-delay: 120ms;
+  }
+
+  .hero-enter-delay-3 {
+    animation-delay: 180ms;
+  }
+
+  @keyframes heroFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Project visual subtle zoom on hover (compositor-only transform) */
+.project-plate-media {
+  transition: transform 360ms var(--ease-apple);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .project-plate-media {
+    transform: scale(1.03);
+  }
+}
+
+/* Native <dialog> modal rules (top-layer entry/exit + scroll containment) */
+dialog.app-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-apple);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.app-dialog {
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+dialog.app-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.app-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.app-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.app-dialog[open]:where(:not([data-closing])) {
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.app-dialog[open]:where(:not([data-closing])) {
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+}
+
+dialog.app-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(17, 18, 20, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-apple);
+  transition-behavior: allow-discrete;
+}
+
+dialog.app-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(17, 18, 20, 0.48);
+  backdrop-filter: blur(6px);
+}
+
+@starting-style {
+  dialog.app-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgba(17, 18, 20, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.app-dialog,
+  dialog.app-dialog::backdrop {
+    transition-duration: 100ms;
+  }
+}
+
+/* Tabular figures for specs, dates, metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

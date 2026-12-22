@@ -1,67 +1,64 @@
-# Md. Julhas Hossain - Personal Portfolio
+# Md. Julhas Hossain — Engineering Portfolio
 
-![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
-![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
+Personal portfolio website of **Md. Julhas Hossain**, showcasing verified work across **IoT, Embedded Systems, and Robotics**.
 
-A modern, responsive personal portfolio website built with React and Tailwind CSS to showcase my skills, projects, and publications in the fields of IoT, Embedded Systems, and Robotics.
+**Live site:** [julhashossain.com](https://julhashossain.com/)
 
-**Live Demo:** [**julhashossain.com**](https://julhashossain.com)
+## Highlights
 
----
+- **Light-first design system with dark mode:** Clean neutral typography (`Inter` and `JetBrains Mono`), high-contrast WCAG AA palette tokens, and an optional persistent dark theme synchronized with `<meta name="color-scheme">`.
+- **Static prerendering & SEO:** Vite + React 19 with build-time static prerendering (`scripts/prerender.mjs`) producing crawlable HTML, per-route `<title>`, `<meta description>`, canonical links, Open Graph/Twitter metadata, `sitemap.xml`, `robots.txt`, and JSON-LD (`Person`, `ProfilePage`, `WebSite`, `CreativeWork`).
+- **Centralized content:** All biography, education, experience (including Indicium Dynamics), 13 engineering projects, skills, publications, awards, and teaching records live in `src/data/portfolio.js`.
+- **Dedicated project case pages:** Every project renders at `/projects/<slug>/` with precision architecture schematics and verified technical notes.
+- **Resume integration:** Direct PDF download and native `<dialog>` preview backed by `public/Md_Julhas_Hossain_CV.pdf`.
 
-![Portfolio Screenshot](https://raw.githubusercontent.com/julhas-hossain/my-portfolio/main/public/screenshot.png)
+## Project Structure
 
-## 🚀 About The Project
+```text
+├── public/
+│   ├── Md_Julhas_Hossain_CV.pdf   # Resume PDF asset
+│   ├── images/hero-hardware.*     # Optimized hero hardware plate (WebP + JPEG)
+│   ├── julhas.*                   # Portrait (WebP + JPEG)
+│   ├── favicon.svg
+│   ├── robots.txt
+│   └── sitemap.xml
+├── scripts/
+│   └── prerender.mjs              # Build-time static route & sitemap generator
+├── src/
+│   ├── components/                # Modular UI sections, schematics, and dialogs
+│   ├── data/portfolio.js          # Centralized verified portfolio content
+│   ├── hooks/                     # Theme and History API routing hooks
+│   ├── App.jsx
+│   ├── entry-server.jsx           # SSR entry for build-time prerendering
+│   ├── index.css                  # Design tokens, color-scheme, motion, dialog rules
+│   └── main.jsx                   # Client hydration entry
+└── index.html
+```
 
-This project is a comprehensive single-page application that serves as my digital resume and portfolio. It highlights my journey as an IoT Researcher and Engineer, detailing my work experience, technical skills, major projects, and academic publications. The goal is to provide a clear and engaging overview of my expertise for potential collaborators, employers, and academic supervisors.
+## Updating Content
 
----
+- **Experience, Projects, Skills, Publications:** Edit `src/data/portfolio.js`.
+- **Resume PDF:** Replace `public/Md_Julhas_Hossain_CV.pdf` (keep the same filename or update `SITE.resumePath` and `SITE.resumeDownloadName` in `src/data/portfolio.js`).
 
-## ✨ Key Features
+## Local Development & Production Build
 
-* **Responsive Design**: Fully functional and visually appealing on all devices, from mobile phones to desktops.
-* **Dynamic Sections**: Content is organized into clear, scrollable sections including About, Experience, Skills, Projects, Publications, and more.
-* **Interactive Project Slider**: Showcases a dozen projects across two navigable pages.
-* **SEO Optimized**: Implemented with best practices for search engine visibility.
-* **CV Download**: Easy access to a downloadable PDF version of my CV.
+```bash
+# Install dependencies
+npm ci
 
----
+# Start local dev server
+npm run dev
 
-## 🛠️ Built With
+# Lint codebase
+npm run lint
 
-* **[React](https://reactjs.org/)**: A JavaScript library for building user interfaces.
-* **[Vite](https://vitejs.dev/)**: A blazing-fast frontend build tool.
-* **[Tailwind CSS](https://tailwindcss.com/)**: A utility-first CSS framework for rapid UI development.
-* **[Lucide React](https://lucide.dev/)**: Beautiful and consistent icons.
+# Build production bundle + prerender all static routes + generate sitemap.xml
+npm run build
 
----
+# Preview production static output locally
+npm run preview
+```
 
-## ⚙️ Getting Started
+## Deployment
 
-To get a local copy up and running, follow these simple steps.
-
-### Prerequisites
-
-Make sure you have Node.js and npm installed on your machine.
-* `npm install npm@latest -g`
-
-### Installation
-
-1.  **Clone the repository:**
-    ```sh
-    git clone https://github.com/julhas-hossain/my-portfolio.git
-    ```
-2.  **Navigate to the project directory:**
-    ```sh
-    cd my-portfolio
-    ```
-3.  **Install NPM packages:**
-    ```sh
-    npm install
-    ```
-4.  **Run the development server:**
-    ```sh
-    npm run dev
-    ```
-    Open [http://localhost:5173](http://localhost:5173) to view it in your browser.
+Deploy the generated `dist/` directory to any static host (Vercel, Netlify, Cloudflare Pages, or GitHub Pages). Because `npm run build` prerenders `dist/index.html`, `dist/projects/<slug>/index.html`, and `dist/404.html`, all homepage and project detail URLs serve valid static HTML with HTTP 200 directly.

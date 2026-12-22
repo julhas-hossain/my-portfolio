@@ -1,27 +1,71 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <title>Md. Julhas Hossain | IoT, Embedded Systems & Robotics Expert</title>
-    
-    <meta 
-      name="description" 
-      content="Portfolio of Md. Julhas Hossain, an IoT researcher, embedded systems engineer, and robotics expert based in Sydney. Seeking PhD opportunities and collaborations in time-sensitive IoT and smart systems." 
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fafafa" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.dataset.theme = saved;
+            var cs = document.querySelector('meta[name="color-scheme"]');
+            if (cs) cs.setAttribute('content', saved);
+            var tc = document.querySelector('meta[name="theme-color"]');
+            if (tc) tc.setAttribute('content', saved === 'dark' ? '#0d0e10' : '#fafafa');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <title>Md. Julhas Hossain | IoT, Embedded Systems &amp; Robotics</title>
+    <meta
+      name="description"
+      content="Personal engineering portfolio of Md. Julhas Hossain — specializing in IoT, embedded systems, microcontroller firmware, LoRaWAN networks, and robotics in Sydney, Australia."
     />
-    
-    <meta 
-      name="keywords" 
-      content="IoT expert, embedded systems engineer, robotics, PhD student IoT, research, time-sensitive IoT, Md. Julhas Hossain, Sydney, Julhas, Julhas Hossain" 
+    <meta name="author" content="Md. Julhas Hossain" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://julhashossain.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Md. Julhas Hossain" />
+    <meta property="og:title" content="Md. Julhas Hossain | IoT, Embedded Systems &amp; Robotics" />
+    <meta
+      property="og:description"
+      content="Personal engineering portfolio of Md. Julhas Hossain — specializing in IoT, embedded systems, microcontroller firmware, LoRaWAN networks, and robotics in Sydney, Australia."
+    />
+    <meta property="og:url" content="https://julhashossain.com/" />
+    <meta property="og:image" content="https://julhashossain.com/images/hero-hardware.jpg" />
+    <meta property="og:image:alt" content="Minimalist anodized aluminum and matte charcoal embedded microcontroller module" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Md. Julhas Hossain | IoT, Embedded Systems &amp; Robotics" />
+    <meta
+      name="twitter:description"
+      content="Personal engineering portfolio of Md. Julhas Hossain — specializing in IoT, embedded systems, microcontroller firmware, LoRaWAN networks, and robotics in Sydney, Australia."
+    />
+    <meta name="twitter:image" content="https://julhashossain.com/images/hero-hardware.jpg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
     />
 
-    <link rel="canonical" href="https://julhashossain.com" />
-
+    <!-- Structured Data -->
+    <script id="structured-data" type="application/ld+json">
+      {}
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
